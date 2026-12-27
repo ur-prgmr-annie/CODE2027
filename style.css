@@ -302,6 +302,20 @@ body::after {
     color: var(--muted);
     letter-spacing: 1.3px;
     margin-top: 9px;
+    max-width: 100%;
+    text-wrap: balance;
+}
+
+.event-description::after {
+    content: "";
+    display: block;
+    width: 0;
+    height: 0;
+    margin: 10px auto 0;
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    border-top: 8px solid var(--gold);
+    opacity: 0.8;
 }
 
 .event-theme {
@@ -366,6 +380,7 @@ body::after {
     font-size: 22px;
     letter-spacing: 3px;
     margin-top: 3px;
+    white-space: nowrap;
 }
 
 .invitation-message {
@@ -788,11 +803,19 @@ body::after {
     html,
     body {
         overflow: auto;
+        min-height: 100%;
+    }
+
+    .presentation {
+        height: 100dvh;
+        min-height: 100vh;
     }
 
     .slide {
-        padding: 30px 25px 90px;
+        height: 100%;
+        padding: 28px 22px 82px;
         align-items: flex-start;
+        overscroll-behavior: contain;
     }
 
     .invitation-slide {
@@ -800,7 +823,8 @@ body::after {
     }
 
     .invitation-content {
-        padding: 20px 5px;
+        width: min(100%, 520px);
+        padding: 22px 4px 18px;
     }
 
     .school-seal {
@@ -827,7 +851,10 @@ body::after {
     }
 
     .event-description {
+        max-width: 34ch;
         font-size: 10px;
+        line-height: 1.65;
+        letter-spacing: 0.7px;
     }
 
     .event-theme {
@@ -839,15 +866,28 @@ body::after {
     }
 
     .event-date h3 {
-        font-size: 17px;
+        font-size: clamp(16px, 4.8vw, 19px);
+        letter-spacing: 2px;
+    }
+
+    .event-date {
+        gap: clamp(8px, 3vw, 16px);
+        max-width: 100%;
+    }
+
+    .date-line {
+        width: clamp(20px, 8vw, 45px);
+        flex: 0 1 auto;
     }
 
     .invitation-message {
         font-size: 10px;
+        max-width: 38ch;
+        text-wrap: balance;
     }
 
     .program-slide {
-        padding: 35px 25px 90px;
+        padding: 30px 22px 82px;
     }
 
     .program-title {
@@ -860,6 +900,7 @@ body::after {
 
     .program-list {
         grid-template-columns: 1fr;
+        gap: 9px;
     }
 
     .program-item {
@@ -898,14 +939,39 @@ body::after {
     }
 
     .navigation {
-        gap: 25px;
+        gap: clamp(18px, 7vw, 25px);
         height: 58px;
+        padding-bottom: env(safe-area-inset-bottom);
     }
 
     .slide-number {
         right: 25px;
         bottom: 20px;
         font-size: 15px;
+    }
+}
+
+@media (max-width: 380px) {
+    .slide {
+        padding-left: 17px;
+        padding-right: 17px;
+    }
+
+    .eyebrow {
+        letter-spacing: 2px;
+    }
+
+    .college-name {
+        letter-spacing: 1.2px;
+    }
+
+    .event-date h3 {
+        font-size: 15px;
+        letter-spacing: 1.5px;
+    }
+
+    .date-label {
+        letter-spacing: 3px;
     }
 }
 
