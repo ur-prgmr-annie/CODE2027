@@ -667,6 +667,15 @@ body::after {
     letter-spacing: 3px;
 }
 
+.program-slide-number {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: min(1050px, 100%);
+    margin: 22px auto 0;
+    text-align: right;
+}
+
 /* =========================================
    NAVIGATION
 ========================================= */
@@ -807,24 +816,40 @@ body::after {
     }
 
     .presentation {
-        height: 100dvh;
+        height: auto;
         min-height: 100vh;
+        min-height: 100dvh;
     }
 
     .slide {
-        height: 100%;
-        padding: 28px 22px 82px;
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: auto;
+        left: 0;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: 28px 22px calc(94px + env(safe-area-inset-bottom));
         align-items: flex-start;
-        overscroll-behavior: contain;
+        overflow: hidden;
+    }
+
+    .slide.active {
+        position: relative;
+        height: auto;
+        overflow: visible;
     }
 
     .invitation-slide {
-        align-items: center;
+        align-items: flex-start;
     }
 
     .invitation-content {
         width: min(100%, 520px);
-        padding: 22px 4px 18px;
+        margin: 0 auto;
+        padding: 18px 4px 24px;
     }
 
     .school-seal {
@@ -940,8 +965,9 @@ body::after {
 
     .navigation {
         gap: clamp(18px, 7vw, 25px);
-        height: 58px;
-        padding-bottom: env(safe-area-inset-bottom);
+        min-height: 58px;
+        height: calc(58px + env(safe-area-inset-bottom));
+        padding: 0 14px env(safe-area-inset-bottom);
     }
 
     .slide-number {
@@ -968,6 +994,38 @@ body::after {
     .event-date h3 {
         font-size: 15px;
         letter-spacing: 1.5px;
+    }
+
+    .invitation-content {
+        padding-top: 14px;
+    }
+
+    .school-seal {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 9px;
+    }
+
+    .gold-divider {
+        margin-top: 13px;
+        margin-bottom: 13px;
+    }
+
+    .event-theme {
+        margin-top: 16px;
+    }
+
+    .event-date {
+        margin-top: 18px;
+    }
+
+    .invitation-message {
+        margin-top: 14px;
+    }
+
+    .primary-button {
+        margin-top: 16px;
+        padding: 12px 18px;
     }
 
     .date-label {
